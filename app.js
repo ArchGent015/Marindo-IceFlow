@@ -2002,17 +2002,45 @@
       return todayISO().slice(0, 7);
     }
 
+    function collapseCashSalesByDate(rawRows) {
+      const out = [];
+      const dayGroups = {};
+      rawRows.forEach(k => {
+        const isCashSaleIn = k.akun === 'cash' && k.tipe === 'masuk' && k.kategori === 'Penjualan Es (Cash)';
+        if (!isCashSaleIn) {
+          out.push(k);
+          return;
+        }
+        const tgl = String(k.tanggal || '');
+        if (!dayGroups[tgl]) {
+          const grp = {
+            ...k,
+            id: `CASH_MASUK_${tgl}`,
+            keterangan: 'CASH MASUK',
+            nominal: 0,
+            _isGroupedCashSale: true,
+            _groupCount: 0
+          };
+          dayGroups[tgl] = grp;
+          out.push(grp);
+        }
+        dayGroups[tgl].nominal += Number(k.nominal || 0);
+        dayGroups[tgl]._groupCount += 1;
+      });
+      return out;
+    }
+
     function renderKas() {
       if (state.role === 'mandor') return `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">Akses Arus Kas khusus <strong>Admin & Owner</strong>.</div>`;
       const tab = state.subTabs.kas;
       const bal = computeCashBalances();
       const can = canEdit('kas');
       const activeMonth = getActiveKasMonth();
-      const rows = state.cashbook
+      const rows = collapseCashSalesByDate(state.cashbook
         .map((k, idx) => ({ k, idx }))
         .filter(x => tab === 'gabungan' ? true : x.k.akun === tab)
         .sort((a, b) => String(a.k.tanggal || '').localeCompare(String(b.k.tanggal || '')) || (a.idx - b.idx))
-        .map(x => x.k);
+        .map(x => x.k));
       let run = tab === 'cash' ? state.saldoAwalCash : (tab === 'bank' ? (state.banks[0]?.saldoAwal || 0) : state.saldoAwalCash + (state.banks[0]?.saldoAwal || 0));
       const allLedger = rows.map(k => {
         const isIn = k.tipe === 'masuk' || k.tipe === 'pindah_masuk';
@@ -2087,7 +2115,7 @@
                     <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold whitespace-nowrap">${k.isIn ? rp(k.nominal) : '-'}</td>
                     <td class="py-2.5 px-3 text-right text-[#991b1b] font-semibold whitespace-nowrap">${!k.isIn ? rp(k.nominal) : '-'}</td>
                     <td class="py-2.5 px-3 text-right font-bold whitespace-nowrap ${k.saldo < 0 ? 'text-[#991b1b]' : 'text-slate-900'}">${rp(k.saldo)}</td>
-                    ${can ? `<td class="py-2 px-2.5 text-center whitespace-nowrap"><div class="inline-flex items-center justify-center gap-1"><button data-edit-kas="${k.id}" type="button" class="w-7 h-7 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center justify-center transition" title="Edit Transaksi" aria-label="Edit Transaksi"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button data-del-kas="${k.id}" type="button" class="w-7 h-7 rounded-md bg-red-50 hover:bg-red-100 text-[#991b1b] border border-red-200 inline-flex items-center justify-center transition" title="Hapus Transaksi" aria-label="Hapus Transaksi"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></td>` : ''}
+                    ${can ? `<td class="py-2 px-2.5 text-center whitespace-nowrap">${k._isGroupedCashSale ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-semibold" title="Total otomatis dari ${k._groupCount} nota penjualan cash. Edit/hapus lewat menu Penjualan.">${k._groupCount} nota</span>` : `<div class="inline-flex items-center justify-center gap-1"><button data-edit-kas="${k.id}" type="button" class="w-7 h-7 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center justify-center transition" title="Edit Transaksi" aria-label="Edit Transaksi"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button data-del-kas="${k.id}" type="button" class="w-7 h-7 rounded-md bg-red-50 hover:bg-red-100 text-[#991b1b] border border-red-200 inline-flex items-center justify-center transition" title="Hapus Transaksi" aria-label="Hapus Transaksi"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`}</td>` : ''}
                   </tr>`).join('')}
               </tbody>
               <tfoot>
@@ -3721,11 +3749,11 @@
         const tabLabel = tab === 'cash' ? 'UANG CASH' : tab === 'bank' ? 'BANK BNI (TF)' : 'GABUNGAN (CASH + BNI)';
         const activeMonth = getActiveKasMonth();
         const monthLabel = activeMonth === 'ALL' ? 'Semua Bulan' : formatMonthLabel(activeMonth);
-        const rawRows = state.cashbook
+        const rawRows = collapseCashSalesByDate(state.cashbook
           .map((k, idx) => ({ k, idx }))
           .filter(x => tab === 'gabungan' ? true : x.k.akun === tab)
           .sort((a, b) => String(a.k.tanggal || '').localeCompare(String(b.k.tanggal || '')) || (a.idx - b.idx))
-          .map(x => x.k);
+          .map(x => x.k));
         const saldoAwalInit = tab === 'cash'
           ? Number(state.saldoAwalCash || 0)
           : (tab === 'bank' ? Number(state.banks[0]?.saldoAwal || 0) : Number(state.saldoAwalCash || 0) + Number(state.banks[0]?.saldoAwal || 0));
