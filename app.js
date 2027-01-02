@@ -3881,7 +3881,7 @@
 
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:${secGap}; padding:${isCompact ? '4px 10px' : '6px 12px'}; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:${isCompact ? '8px' : '8.6px'};">
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="display:inline-block; padding:2px 8px; border-radius:999px; background:#991b1b; color:#ffffff; font-weight:800; font-size:7.6px; letter-spacing:0.6px;">BELUM LUNAS</span>
+              <span class="mcb-status-pill" style="display:inline-flex; align-items:center; justify-content:center; padding:3px 9px; line-height:1.1; border-radius:999px; background:#991b1b; color:#ffffff; font-weight:800; font-size:7.6px; letter-spacing:0.6px; vertical-align:middle;">BELUM LUNAS</span>
               <span style="font-weight:700; color:#334155;">NO. REF: <span style="color:#055178;">${esc(refNo)}</span></span>
             </div>
             <div style="color:#64748b; font-weight:600;">
@@ -3958,7 +3958,7 @@
           </div>
 
           <div style="border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; margin-bottom:${isCompact ? '6px' : '10px'}; page-break-inside:avoid;">
-            <div style="background:#055178; color:#ffffff; padding:${isCompact ? '4px 10px' : '5.5px 12px'}; font-size:${isCompact ? '7.8px' : '8.4px'}; font-weight:800; letter-spacing:0.4px; display:flex; justify-content:space-between; align-items:center;">
+            <div class="mcb-card-hdr" style="background:#055178; color:#ffffff; padding:${isCompact ? '4.5px 10px' : '6px 12px'}; font-size:${isCompact ? '7.8px' : '8.4px'}; font-weight:800; letter-spacing:0.4px; line-height:1.2; display:flex; justify-content:space-between; align-items:center;">
               <span>Payment Please T/T to</span>
               <span style="font-size:7.2px; font-weight:600; color:#bae6fd;">TRANSFER BANK RESMI</span>
             </div>
@@ -5474,9 +5474,9 @@ Demikian laporan harian disampaikan. Terima kasih.`;
           </table>
 
           <div class="mcb-page-break"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; color:#475569;">
-            <span style="font-weight:800; color:#055178; letter-spacing:0.4px;">LAPORAN HARIAN — BUKU UANG CASH (LACI)</span>
-            <span style="font-weight:600;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 2</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; line-height:1.25; color:#475569;">
+            <span style="font-weight:800; color:#055178; letter-spacing:0.4px; white-space:nowrap;">LAPORAN HARIAN — BUKU UANG CASH (LACI)</span>
+            <span style="font-weight:600; white-space:nowrap; flex-shrink:0;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 2</span>
           </div>
           <div style="font-size:9px; font-weight:700; color:#0f172a; margin:4px 0 3px;">2A. BUKU UANG CASH (LACI) — ${esc(d.monthLabelUpper)} s.d. ${esc(fmtDate(d.tgl))}</div>
           <table style="width:100%; border-collapse:collapse; font-size:7.6px; font-variant-numeric:tabular-nums; margin-bottom:8px;">
@@ -5506,9 +5506,9 @@ Demikian laporan harian disampaikan. Terima kasih.`;
           </table>
 
           <div class="mcb-page-break"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; color:#475569;">
-            <span style="font-weight:800; color:#055178; letter-spacing:0.4px;">LAPORAN HARIAN — BUKU BANK (BNI) &amp; TOTAL GABUNGAN</span>
-            <span style="font-weight:600;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 3</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; line-height:1.25; color:#475569;">
+            <span style="font-weight:800; color:#055178; letter-spacing:0.4px; white-space:nowrap;">LAPORAN HARIAN — BUKU BANK (BNI) &amp; TOTAL GABUNGAN</span>
+            <span style="font-weight:600; white-space:nowrap; flex-shrink:0;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 3</span>
           </div>
           <div style="font-size:9px; font-weight:700; color:#055178; margin:4px 0 3px;">2B. BUKU BANK (BNI) — ${esc(d.monthLabelUpper)} s.d. ${esc(fmtDate(d.tgl))}</div>
           <table style="width:100%; border-collapse:collapse; font-size:7.6px; font-variant-numeric:tabular-nums; margin-bottom:8px;">
@@ -5553,9 +5553,9 @@ Demikian laporan harian disampaikan. Terima kasih.`;
           </div>
 
           <div class="mcb-page-break"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; color:#475569;">
-            <span style="font-weight:800; color:#055178; letter-spacing:0.4px;">LAPORAN HARIAN — STOK ES BALOK &amp; POSISI SALDO / PIUTANG</span>
-            <span style="font-weight:600;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 4</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; border-bottom:1.5px solid #055178; padding-bottom:4px; margin-bottom:8px; font-size:8px; line-height:1.25; color:#475569;">
+            <span style="font-weight:800; color:#055178; letter-spacing:0.4px; white-space:nowrap;">LAPORAN HARIAN — STOK ES BALOK &amp; POSISI SALDO / PIUTANG</span>
+            <span style="font-weight:600; white-space:nowrap; flex-shrink:0;">TGL ${esc(fmtDate(d.tgl))} • LEMBAR 4</span>
           </div>
           <!-- 3. Laporan Stok Es Balok Lengkap -->
           <div style="margin-bottom:12px;">
@@ -6556,8 +6556,8 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
     });
 
     async function renderPrintSheetCanvas() {
-      if (typeof html2canvas !== 'function') {
-        throw new Error('Library html2canvas belum siap. Periksa koneksi internet Anda.');
+      if (typeof window.htmlToImage !== 'object' && typeof html2canvas !== 'function') {
+        throw new Error('Library export gambar belum siap. Periksa koneksi internet Anda.');
       }
       if (document.fonts && document.fonts.ready) {
         try { await document.fonts.ready; } catch (_) {}
@@ -6568,7 +6568,7 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
       host.style.cssText = 'position:fixed; left:-10000px; top:0; width:813px; background:#ffffff; margin:0; padding:0; z-index:-1; pointer-events:none;';
       const clone = sheet.cloneNode(true);
       clone.removeAttribute('id');
-      clone.style.cssText = 'width:813px; max-width:813px; min-height:1134px; margin:0; padding:14mm 14mm 16mm; background:#ffffff; color:#0f172a; box-shadow:none; transform:none; font-family:Inter, system-ui, -apple-system, sans-serif; box-sizing:border-box; display:flex; flex-direction:column;';
+      clone.style.cssText = 'width:813px; max-width:813px; min-height:1134px; margin:0; padding:14mm 14mm 16mm; background:#ffffff; color:#0f172a; box-shadow:none; transform:none; font-family:Inter, system-ui, -apple-system, Arial, sans-serif; box-sizing:border-box; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; text-rendering:geometricPrecision;';
       if (hideTtd) {
         clone.querySelectorAll('.sig-block').forEach(el => el.remove());
       }
@@ -6578,8 +6578,35 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
       try {
         const w = 813;
         const h = Math.ceil(clone.getBoundingClientRect().height);
+        const targetRatio = Math.max(2, Math.min(3, 12000 / Math.max(1, h)));
+
+        // Utama: gunakan html-to-image (SVG foreignObject -> Canvas)
+        // agar rendering font 100% identik dengan pratinjau browser tanpa pergeseran baseline.
+        if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
+          try {
+            return await window.htmlToImage.toCanvas(clone, {
+              pixelRatio: targetRatio,
+              backgroundColor: '#ffffff',
+              width: w,
+              height: h,
+              skipFonts: true,
+              cacheBust: false,
+              style: {
+                transform: 'none',
+                margin: '0',
+                boxShadow: 'none'
+              }
+            });
+          } catch (htiErr) {
+            console.warn('html-to-image gagal, beralih ke html2canvas:', htiErr);
+          }
+        }
+
+        if (typeof html2canvas !== 'function') {
+          throw new Error('Library html2canvas belum siap. Periksa koneksi internet Anda.');
+        }
         return await html2canvas(clone, {
-          scale: 2,
+          scale: targetRatio,
           backgroundColor: '#ffffff',
           useCORS: true,
           logging: false,
@@ -6596,6 +6623,26 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
             st.textContent = `
               img { display: inline-block !important; }
               .sheet-f4 { font-family: Arial, Helvetica, sans-serif !important; }
+              .sheet-f4 * { box-sizing: border-box !important; }
+              .sheet-f4 .mcb-status-pill {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                line-height: 1.1 !important;
+                padding-top: 1px !important;
+                padding-bottom: 5px !important;
+                vertical-align: middle !important;
+              }
+              .sheet-f4 .mcb-card-hdr {
+                line-height: 1.2 !important;
+                padding-top: 3px !important;
+                padding-bottom: 8px !important;
+                align-items: center !important;
+              }
+              .sheet-f4 .mcb-card-hdr > span {
+                line-height: 1.2 !important;
+                display: inline-block !important;
+              }
               .sheet-f4 table {
                 border-collapse: separate !important;
                 border-spacing: 0 !important;
@@ -6609,9 +6656,9 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
               .sheet-f4 table tfoot tr:last-child td:last-child { border-bottom-right-radius: 7px !important; }
               .sheet-f4 table th {
                 vertical-align: middle !important;
-                line-height: 1.25 !important;
-                padding-top: 2px !important;
-                padding-bottom: 8px !important;
+                line-height: 1.2 !important;
+                padding-top: 3px !important;
+                padding-bottom: 7px !important;
                 border-top: 0 !important;
                 border-left: 0 !important;
                 border-right: 1px solid #043e5d !important;
@@ -6619,9 +6666,9 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
               }
               .sheet-f4 table td {
                 vertical-align: middle !important;
-                line-height: 1.25 !important;
-                padding-top: 2px !important;
-                padding-bottom: 7px !important;
+                line-height: 1.2 !important;
+                padding-top: 3px !important;
+                padding-bottom: 6px !important;
                 border-top: 0 !important;
                 border-left: 0 !important;
                 border-right: 1px solid #cbd5e1 !important;
@@ -6652,7 +6699,7 @@ document.getElementById('btn-report-top-print')?.addEventListener('click', () =>
     function downloadCanvasAsJPG(canvas) {
       const link = document.createElement('a');
       link.download = `Marindo_IceFlow_Laporan_${todayISO()}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
+      link.href = canvas.toDataURL('image/jpeg', 0.98);
       link.click();
     }
 
