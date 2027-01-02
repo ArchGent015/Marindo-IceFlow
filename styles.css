@@ -816,6 +816,20 @@
     .auth-btn-primary:hover:not(:disabled)::after { transform: translateX(120%); }
     .auth-btn-primary:active:not(:disabled) { transform: translateY(0); }
     .auth-btn-primary:disabled { opacity: 0.68; cursor: not-allowed; }
+    @media (orientation: portrait) {
+      .auth-hero-panel { display: none !important; }
+      .auth-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+        max-width: 420px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .auth-card-col {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       .auth-orb, .auth-pulse-dot, .auth-card-topbar, .auth-logo-badge { animation: none !important; }
     }

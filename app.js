@@ -4644,10 +4644,13 @@
         .reduce((a, k) => a + ((k.tipe === 'masuk' || k.tipe === 'pindah_masuk') ? Number(k.nominal || 0) : -Number(k.nominal || 0)), 0);
       const saldoAwalGabunganBulan = saldoAwalCashBulan + saldoAwalBankBulan;
 
-      const monthCashSorted = state.cashbook
-        .map((k, idx) => ({ k, idx }))
-        .filter(x => String(x.k.tanggal || '').startsWith(ym) && x.k.tanggal <= tgl)
-        .sort((a, b) => a.k.tanggal.localeCompare(b.k.tanggal) || a.idx - b.idx);
+      const monthCashSorted = collapseCashSalesByDate(
+        state.cashbook
+          .map((k, idx) => ({ k, idx }))
+          .filter(x => String(x.k.tanggal || '').startsWith(ym) && x.k.tanggal <= tgl)
+          .sort((a, b) => a.k.tanggal.localeCompare(b.k.tanggal) || a.idx - b.idx)
+          .map(x => x.k)
+      );
 
       let runningCash = saldoAwalCashBulan;
       let cashAllIn = 0;
@@ -4659,7 +4662,7 @@
       let bankAllOut = 0;
       const bankLedger = [];
 
-      monthCashSorted.forEach(({ k }) => {
+      monthCashSorted.forEach((k) => {
         const isIn = k.tipe === 'masuk' || k.tipe === 'pindah_masuk';
         const nom = Number(k.nominal || 0);
         const ketUp = String(k.keterangan || '').toUpperCase();
